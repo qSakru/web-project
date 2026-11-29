@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react'
 import MovieCard from './MovieCard'
 
-function MovieList({ movies, hasSearched, style = "default", addMovie, removeMovie }) {
+function MovieList({ movies, hasSearched, style = "default", addMovieToList }) {
   const scrollRef = useRef(null)
 
   useEffect(() => {
@@ -32,7 +32,7 @@ function MovieList({ movies, hasSearched, style = "default", addMovie, removeMov
       className={`movie-list ${style}`}
     >
       {movies.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} addMovie={addMovie} removeMovie={removeMovie} />
+        <MovieCard key={movie.id} movie={movie} addMovieToList={addMovieToList} />
       ))}
     </div>
   )

@@ -10,6 +10,7 @@ import tmdbRouter from './routes/tmdbRouter.js'
 import authRoutes from './routes/auth.js'
 import groupRouter from './routes/groupRouter.js'
 import reviewRoutes from './routes/reviewRoutes.js'
+import listsRouter from "./routes/listsRouter.js"
 
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -29,6 +30,7 @@ app.use('/api/tests', testRouter)
 app.use('/api/groups', groupRouter)
 app.use(express.static(path.join(__dirname, '../dist')))
 app.use('/api/reviews', reviewRoutes)
+app.use("/api/lists", listsRouter)
 
 
 
