@@ -9,6 +9,8 @@ import Kirjaudu from './pages/Kirjaudu'
 import Listat from './pages/Listat'
 import Ryhmät from './pages/Ryhmät'
 import Ryhmäsivu from './pages/Ryhmäsivu'
+import ListDetails from "./components/listDetails"
+import { addMovie } from './services/api'
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -16,19 +18,11 @@ function App() {
   const [hasSearched, setHasSearched] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
+  const [notification, setNotification] = useState("")
   const navigate = useNavigate()
 
-  const [notification, setNotification] = useState("")
-  const [list, setList] = useState(()=> {
-    const savedLists = localStorage.getItem("lists")
 
-    if (savedLists) {
-      return JSON.parse(savedLists)
-    } else {
-      return []
-    }
-  })
-    
+ 
   /*
   const fetchData = async () => {
     setLoading(true)
@@ -82,49 +76,12 @@ function App() {
     setTotalPages(1)
   }
 
-  function addMovie(movie){
-    const checkList = list.some(
-      item => item.id === movie.id
-    )
-
-    if (checkList){
-      setNotification("ELokuva on jo listalla")
-      return
-    }
-
-    setList([...list, movie])
-    setNotification("Elokuva lisätty")
+  async function addMovieToList(movie){
+      await addMovie(7, movie)
   }
-
-  function removeMovie(id){
-    setList(list.filter(movie => movie.id !== id))
-    setNotification("Elokuva poistettu listalta")
-  }
-
-
-  useEffect(() => {
-    localStorage.setItem("lists", JSON.stringify(list));
-}, [list]);
-
-  useEffect(() => {
-    if (!notification) return
-
-    const timer = setTimeout(()=>{
-      setNotification("")
-    }, 2000)
-
-      return () => clearTimeout(timer)
-  }, [notification])
-
 
   return (
     <>
-
-      {notification && (
-          <div className="notification">
-            {notification}
-          </div>
-        )}
       
 
       {/* KONTENTTI */}
@@ -177,13 +134,14 @@ function App() {
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={handlePageChange}
-              addMovie={addMovie}
+              addMovieToList={addMovieToList}
             />
           } 
         />
         <Route path="/Ryhmät" element={<Ryhmät />} />
         <Route path="/Ryhmät/:id" element={<Ryhmäsivu />} />
-        <Route path="/Listat" element={<Listat list={list} removeMovie={removeMovie}/>} />
+        <Route path="/Listat" element={<Listat />} />
+        <Route path="/Listat/:id" element={<ListDetails />}/>
         <Route path="/Kirjaudu" element={<Kirjaudu />} />
         <Route path="/elokuva/:id" element={<Elokuvasivu />} />
       </Routes>

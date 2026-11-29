@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 
-function MovieCard({ movie, addMovie, removeMovie }) {
-  //console.log("Movie recieved", movie)
+function MovieCard({ movie, addMovieToList, removeMovieFromList }) {
   const navigate = useNavigate()
   
   const posterUrl = movie.poster_path
@@ -20,26 +19,29 @@ function MovieCard({ movie, addMovie, removeMovie }) {
           className="movie-poster"
         />
         <div className="movie-overlay">
-          <div className="list-buttons">
-          {addMovie && (
-            <button onClick={(e) => {
-              e.stopPropagation()
-              addMovie(movie)}}>
-              Lisää
+            {addMovieToList && (
+            <button
+                className="add-button"
+                onClick={(e) => {
+                    e.stopPropagation()
+                    addMovieToList(movie)
+                }}
+            >
+                Lisää listalle
             </button>
-            )}
-            
-            {removeMovie && (
-              <button onClick={(e) => {
-                e.stopPropagation()
-                removeMovie(movie.id)
-              }}>
-                Poista
-              </button>
-              )}
-            </div>
-            
+          )}
 
+          {removeMovieFromList && (
+            <button
+              className="add-button"
+              onClick={(e) => {
+                e.stopPropagation()
+                removeMovieFromList(movie)
+              }}
+            >
+              Poista Listalta
+            </button>
+          )}
           <span className="movie-title">{movie.title}</span>
           {year && <span className="movie-year">{year}</span>}
         </div>

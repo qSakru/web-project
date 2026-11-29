@@ -1,4 +1,4 @@
-CREATE TABLE group_messages (
+CREATE TABLE IF NOT EXISTS group_messages (
     id SERIAL PRIMARY KEY,
     group_id INTEGER NOT NULL REFERENCES movie_groups(id)
         ON DELETE CASCADE,

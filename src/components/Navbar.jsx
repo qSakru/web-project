@@ -62,7 +62,7 @@ function Navbar({ searchQuery, setSearchQuery, handleSearch, resetSearch }) {
 
           <li><NavLink to="/" onClick={() => { resetSearch?.(); closeMenu() }}>Etusivu</NavLink></li>
           <li><NavLink to="/ryhmät" onClick={closeMenu}>Ryhmät</NavLink></li>
-          <li><NavLink to="/listat" onClick={closeMenu}>Toivelistat</NavLink></li>
+          <li><NavLink to="/listat" onClick={closeMenu}>Listat</NavLink></li>
 
           {user ? (
             <>
