@@ -29,7 +29,7 @@ function Listat() {
     async function handleCreateList(e) {
         e.preventDefault()
 
-        if (!name.trim()) return
+        if (name.trim() == "") return
 
         try {
             const newList = await createList(name)
@@ -61,7 +61,6 @@ function Listat() {
                 </button>
             </form>
 
-            {error && <p className="error">{error}</p>}
 
             <div className="lists-container">
                 {lists.map(list => (
