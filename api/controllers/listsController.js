@@ -1,15 +1,16 @@
-import * as List from "../models/listModel.js"
+import {getListsModel, createListModel, addMovieModel, removeMovieModel, getMoviesModel} from "../models/listModel.js"
 
 
 async function getLists(req, res) {
     try{
         const userId = req.user.id
-        const lists = await List.getLists(userId)
+        const lists = await getListsModel(userId)
 
         res.status(200).json(lists)
 
     } catch (error) {
         console.error("getList error", error)
+
         res.status(500).json({
             error: "Listojen hakeminen epäonnistui"
         })
@@ -18,17 +19,17 @@ async function getLists(req, res) {
 
 async function createList(req, res) {
     try{
-        const {name} = req.body
+        const name = req.body.name
         const userId = req.user.id
 
-        if (!name || !name.trim()) {
-            res.status(400).json({
+        if (name.trim() == "") {
+            return res.status(400).json({
                 error: "Listalla pitää olla nimi"
             })
         }
-        const newList = await List.createList(name, userId)
+        const newList = await createListModel(name, userId)
 
-        res.status(201).json(newList)
+        res.status(200).json(newList)
 
     }catch (error) {
         console.error("createList error:", error)
@@ -41,13 +42,10 @@ async function createList(req, res) {
 
 async function addMovie(req, res){
     try {
-        const {listId} = req.params
+        const listId = req.params.listId
         const movie = req.body
 
-         console.log("List ID:", listId)
-        console.log("Movie received:", movie)
-
-        const newMovie = await List.addMovie(listId, movie)
+        const newMovie = await addMovieModel(listId, movie)
 
         if (!newMovie) {
             return res.status(400).json({
@@ -55,10 +53,11 @@ async function addMovie(req, res){
             })
             
         }
-        res.status(201).json(newMovie)
+        res.status(200).json(newMovie)
 
     } catch (error){
         console.error("Error addMovie:", error)
+
         res.status(500).json({
             error: "Elokuvan lisääminen epäonnistui"
         })
@@ -68,19 +67,15 @@ async function addMovie(req, res){
 async function removeMovie(req, res){
     try{
         const {listId, movieId} = req.params
-        const removedMovie = await List.removeMovie(listId, movieId)
+        await removeMovieModel(listId, movieId)
 
-        if(!removedMovie) {
-            return res.status(404).json({
-                error: "Elokuvaa ei löytynyt"
-            })
-        }
-        res.json({
+        res.status(200).json({
             message: "Elokuva poistettu"
         })
 
     }catch (error) {
         console.error("removeMovie error", error)
+
         res.status(500).json({
             error: "Elokuvan poistaminen epäonnistui"
         })
@@ -89,14 +84,15 @@ async function removeMovie(req, res){
 
 async function getMovies(req, res){
     try {
-        const {listId} = req.params
-        const movies = await List.getMovies(listId)
+        const listId = req.params.listId
+        const movies = await getMoviesModel(listId)
 
         res.json(movies)
         res.status(200).json(movies)
 
     } catch (error) {
         console.error("getMovies error", error)
+
         res.status(500).json({
             error: "Elokuvien hakeminen epäonnistui"
         })

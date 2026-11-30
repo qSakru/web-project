@@ -1,6 +1,6 @@
 import {pool} from "./db.js"
 
-async function getLists(userId){
+async function getListsModel(userId){
     const result = await pool.query(
         `SELECT * FROM movie_lists 
         WHERE user_id = $1 
@@ -10,7 +10,7 @@ async function getLists(userId){
     return result.rows
 }
 
-async function createList(name, userId) {
+async function createListModel(name, userId) {
     const result = await pool.query(
         `INSERT INTO movie_lists (user_id, name)
          VALUES ($1, $2)
@@ -20,7 +20,7 @@ async function createList(name, userId) {
     return result.rows[0]
 }
 
-async function addMovie(listId, movies) {
+async function addMovieModel(listId, movies) {
     const result = await pool.query(
         `INSERT INTO list_movies
         (list_id, tmdb_movie_id, title, poster_path, release_date)
@@ -34,7 +34,7 @@ async function addMovie(listId, movies) {
     return result.rows
 }
 
-async function removeMovie(listId, movieId){
+async function removeMovieModel(listId, movieId){
     const result = await pool.query(
         `DELETE FROM list_movies
         WHERE list_id = $1 AND tmdb_movie_id = $2
@@ -46,7 +46,7 @@ async function removeMovie(listId, movieId){
 
 }
 
-async function getMovies(listId){
+async function getMoviesModel(listId){
     const result = await pool.query(
         `SELECT * FROM list_movies 
         WHERE list_id = $1 
@@ -58,10 +58,10 @@ async function getMovies(listId){
 }
 
 export {
-    getLists,
-    createList,
-    addMovie,
-    removeMovie,
-    getMovies
+    getListsModel,
+    createListModel,
+    addMovieModel,
+    removeMovieModel,
+    getMoviesModel
 
 }
