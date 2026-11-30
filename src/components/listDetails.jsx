@@ -22,7 +22,7 @@ function ListDetails() {
     }, [id])
 
      async function removeMovieFromList(movie){
-      await removeMovie(7, movie.tmdb_movie_id)
+      await removeMovie(1, movie.tmdb_movie_id)
       await loadMovies()
   }
 
