@@ -18,8 +18,7 @@ function Listat() {
                 setLists(data)
 
             } catch (error) {
-                console.error("Fetch lists error:", error)
-                setError(error.message)
+                console.error("Fetch lists error")
             }
         }
 
@@ -39,8 +38,7 @@ function Listat() {
             setError("")
 
         } catch (error) {
-            console.error("Create list error", error)
-            setError(error.message)
+            console.error("Create list error")
         }
     }
 
