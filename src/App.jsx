@@ -77,7 +77,7 @@ function App() {
   }
 
   async function addMovieToList(movie){
-      await addMovie(7, movie)
+      await addMovie(1, movie)
   }
 
   return (
