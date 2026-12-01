@@ -14,6 +14,8 @@ import listsRouter from "./routes/listsRouter.js"
 
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const distDir = path.join(__dirname, '../dist')
+const indexHtmlPath = path.join(distDir, 'index.html')
 
 const port = process.env.PORT || 3000
 
@@ -28,7 +30,7 @@ app.use("/api/", tmdbRouter)
 app.use("/api/auth", authRoutes)
 app.use('/api/tests', testRouter)
 app.use('/api/groups', groupRouter)
-app.use(express.static(path.join(__dirname, '../dist')))
+app.use(express.static(distDir))
 app.use('/api/reviews', reviewRoutes)
 app.use("/api/lists", listsRouter)
 
@@ -52,6 +54,23 @@ app.get('/api/health', async (req, res) => {
       timestamp: new Date().toISOString()
     })
   }
+})
+
+// SPA fallback: ohjaa ei-API GET-pyynnöt Reactin index.html:ään
+app.use((req, res, next) => {
+  if (
+    req.method !== 'GET' ||
+    req.path === '/api' ||
+    req.path.startsWith('/api/')
+  ) {
+    return next()
+  }
+
+  res.sendFile(indexHtmlPath, (err) => {
+    if (err && !res.headersSent) {
+      next()
+    }
+  })
 })
 
 app.use((req, res, next) => {
