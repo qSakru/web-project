@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate} from 'react-router-dom'
 import axios from 'axios'
 import ReviewSection from '../components/ReviewSection'
+import {getLists, addMovie} from "../services/api"
 
 function Elokuvasivu() {
   const { id } = useParams()
@@ -9,6 +10,7 @@ function Elokuvasivu() {
   const [movie, setMovie] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [lists, setLists] = useState([])
 
   useEffect(() => {
     const fetchMovie = async () => {
@@ -23,6 +25,23 @@ function Elokuvasivu() {
     }
     fetchMovie()
   }, [id])
+
+   useEffect(() => {
+          async function fetchLists() {
+              try {
+                  const data = await getLists()
+                  setLists(data)
+  
+              } catch (error) {
+                  console.error("Fetch lists error")
+              }
+          }
+          fetchLists()
+      }, [])
+
+  async function addToList(listId, movie){
+    return await addMovie(listId, movie)
+  }
 
   if (loading) return <div className="main-content"><p>Ladataan...</p></div>
   if (error) return <div className="main-content"><p>{error}</p></div>
@@ -67,6 +86,22 @@ function Elokuvasivu() {
           <p className="overview">
             {movie.overview || 'Ei kuvausta saatavilla.'}
           </p>
+
+              <h2 >Lisää Elokuva Listallesi: </h2>
+              <div className='list-button-container'>
+             {lists.map(list => (
+                        <button className='list-button-elokuvasivu'
+                        key={list.id}
+                        onClick={() => {
+                          addToList(list.id, movie)
+                          
+                        }}
+                        >
+                            <h3>{list.name}</h3>
+                        </button>
+                ))}
+                </div>
+          
 
           {cast.length > 0 && (
             <div className="cast">

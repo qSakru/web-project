@@ -1,28 +1,26 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
 import { getMovies, removeMovie } from "../services/api"
 import MovieCard from "./MovieCard"
 import "../App"
 
-function ListDetails() {
-    const { id } = useParams()
+function ListDetails({listId}) {
     const [movies, setMovies] = useState([])
 
     async function loadMovies() {
         try {
-            const result = await getMovies(id)
+            const result = await getMovies(listId)
             setMovies(result)
         } catch (error) {
-            console.error("Failed to load movies:", error)
+            console.error("Failed to load movies:")
         }
     }
 
     useEffect(() => {
         loadMovies()
-    }, [id])
+    }, [listId])
 
-     async function removeMovieFromList(movie){
-      await removeMovie(1, movie.tmdb_movie_id)
+     async function removeMovieFromList(listId, movie){
+      await removeMovie(listId, movie.tmdb_movie_id)
       await loadMovies()
   }
 

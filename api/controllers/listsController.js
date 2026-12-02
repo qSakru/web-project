@@ -87,7 +87,6 @@ async function getMovies(req, res){
         const listId = req.params.listId
         const movies = await getMoviesModel(listId)
 
-        res.json(movies)
         res.status(200).json(movies)
 
     } catch (error) {
