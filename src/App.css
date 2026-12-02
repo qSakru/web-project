@@ -1183,3 +1183,56 @@ body {
     width: 100%;
   }
 }
+
+.lists-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 100vh;
+    gap: 30px;
+}
+
+.list-button {
+    display: block;
+    width: 220px;
+    padding: 15px 20px;
+    margin-bottom: 8px;
+    background:#1a2a3d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.list-button-elokuvasivu {
+  display: flex;
+  width: 140px;
+  padding: 15px 20px;
+  margin-bottom: 8px;
+  background:#1a2a3d;
+  color: white;
+  justify-content: center;
+
+}
+
+.list-button-container{
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.list-button:hover {
+    background:#20334d;
+}
+
+.lists-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 270px;
+    min-height: 100vh;
+    padding: 20px;
+    background:#142030;
+}
