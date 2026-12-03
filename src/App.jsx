@@ -9,7 +9,7 @@ import Kirjaudu from './pages/Kirjaudu'
 import Listat from './pages/Listat'
 import Ryhmät from './pages/Ryhmät'
 import Ryhmäsivu from './pages/Ryhmäsivu'
-import ListDetails from "./components/listDetails"
+import ListaLinkki from "./pages/ListaLinkki"
 
 
 function App() {
@@ -136,9 +136,9 @@ function App() {
         <Route path="/Ryhmät" element={<Ryhmät />} />
         <Route path="/Ryhmät/:id" element={<Ryhmäsivu />} />
         <Route path="/Listat" element={<Listat />} />
-        <Route path="/Listat/:id" element={<ListDetails />}/>
         <Route path="/Kirjaudu" element={<Kirjaudu />} />
         <Route path="/elokuva/:id" element={<Elokuvasivu />} />
+        <Route path="/Listan-linkki/:id" element={<ListaLinkki />}/>
       </Routes>
     </>
   )
