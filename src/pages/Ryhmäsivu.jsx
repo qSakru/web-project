@@ -73,30 +73,30 @@ export default function Ryhmäsivu() {
     let active = true
 
     const fetchUser = async () => {
-    try {
-      const response = await api.get('/auth/me')
-      if (active) {
-        setUser(response.data.user)
-        setAuthError(null)
+      try {
+        const response = await api.get('/auth/me')
+        if (active) {
+          setUser(response.data.user)
+          setAuthError(null)
+        }
+      } catch (err) {
+        if (active && err.response?.status === 401) {
+          setUser(null)
+          setAuthError(null)
+        } else if (active) {
+          console.error('Kirjautumistilan haku epäonnistui:', err.response?.data || err.message)
+          setAuthError('Kirjautumistilan tarkistaminen epäonnistui.')
+        }
+      } finally {
+        if (active) {
+          setAuthLoading(false)
+        }
       }
-    } catch (err) {
-      if (active && err.response?.status === 401) {
-        setUser(null)
-        setAuthError(null)
-      } else if (active) {
-        console.error('Kirjautumistilan haku epäonnistui:', err.response?.data || err.message)
-        setAuthError('Kirjautumistilan tarkistaminen epäonnistui.')
-      }
-    } finally {
-      if (active) {
-        setAuthLoading(false)
-      }
-    }
     }
 
     fetchUser()
     return () => {
-    active = false
+      active = false
     }
   }, [])
 
@@ -107,32 +107,32 @@ export default function Ryhmäsivu() {
 
     let response
     try {
-    response = action === 'join'
-      ? await api.post(`/groups/${id}/join`)
-      : await api.delete(`/groups/${id}/leave`)
+      response = action === 'join'
+        ? await api.post(`/groups/${id}/join`)
+        : await api.delete(`/groups/${id}/leave`)
     } catch (err) {
-    console.error('Ryhmän jäsenyyden muuttaminen epäonnistui:', err.response?.data || err.message)
-    setActionError(err.response?.data?.error || 'Ryhmän jäsenyyden muuttaminen epäonnistui.')
-    setActionLoading(false)
-    return
+      console.error('Ryhmän jäsenyyden muuttaminen epäonnistui:', err.response?.data || err.message)
+      setActionError(err.response?.data?.error || 'Ryhmän jäsenyyden muuttaminen epäonnistui.')
+      setActionLoading(false)
+      return
     }
 
     if (response.data.status === 'group_deleted') {
-    navigate('/Ryhmät', { replace: true })
-    return
+      navigate('/Ryhmät', { replace: true })
+      return
     }
 
     setNotice(response.data.message)
 
     try {
-    const data = await fetchGroupData()
-    setGroup(data.group)
-    setMembers(data.members)
+      const data = await fetchGroupData()
+      setGroup(data.group)
+      setMembers(data.members)
     } catch (err) {
-    console.error('Ryhmätietojen päivitys epäonnistui:', err.response?.data || err.message)
-    setActionError('Toiminto onnistui, mutta ryhmätietojen päivittäminen epäonnistui. Päivitä sivu.')
+      console.error('Ryhmätietojen päivitys epäonnistui:', err.response?.data || err.message)
+      setActionError('Toiminto onnistui, mutta ryhmätietojen päivittäminen epäonnistui. Päivitä sivu.')
     } finally {
-    setActionLoading(false)
+      setActionLoading(false)
     }
   }
 
@@ -312,38 +312,43 @@ export default function Ryhmäsivu() {
   return (
     <main className="group-page">
       <header className="group-page__header">
-        <h1>Ryhmäsivu</h1>
-        <p>ID: {id}</p>
-        {loading && <p>Ladataan ryhmää...</p>}
-        {error && <p role="alert">{error}</p>}
-        {!loading && !error && group && (
-          <>
-            <h2>{group.name}</h2>
-            <p>{group.description || 'Ei kuvausta.'}</p>
-          </>
-        )}
+        <div className="group-page__title">
+          <h1>Ryhmäsivu</h1>
+          {loading && <p>Ladataan ryhmää...</p>}
+          {error && <p role="alert">{error}</p>}
+          {!loading && !error && group && (
+            <>
+              <h2>{group.name}</h2>
+              <p>{group.description || 'Ei kuvausta.'}</p>
+            </>
+          )}
+        </div>
+
+        <div className="group-page__meta">
+          <span className="group-page__id">ID: {id}</span>
+          <div className="group-page__actions-inline">
+            <GroupMembershipActions
+              user={user}
+              membership={currentMembership}
+              groupIsPrivate={Boolean(group?.is_private)}
+              joinRequestStatus={joinRequestStatus}
+              memberCount={members.length}
+              hasOtherAdmin={hasOtherAdmin}
+              authLoading={authLoading}
+              authError={authError}
+              actionLoading={actionLoading}
+              actionError={actionError}
+              notice={notice}
+              disabled={membershipActionsDisabled}
+              onJoin={() => handleMembershipAction('join')}
+              onRequestJoin={handleRequestJoin}
+              onLeave={() => handleMembershipAction('leave')}
+            />
+            {joinRequestError && <p role="alert">{joinRequestError}</p>}
+          </div>
+        </div>
       </header>
 
-      <div className="group-page__actions">
-        <GroupMembershipActions
-          user={user}
-          membership={currentMembership}
-          groupIsPrivate={Boolean(group?.is_private)}
-          joinRequestStatus={joinRequestStatus}
-          memberCount={members.length}
-          hasOtherAdmin={hasOtherAdmin}
-          authLoading={authLoading}
-          authError={authError}
-          actionLoading={actionLoading}
-          actionError={actionError}
-          notice={notice}
-          disabled={membershipActionsDisabled}
-          onJoin={() => handleMembershipAction('join')}
-          onRequestJoin={handleRequestJoin}
-          onLeave={() => handleMembershipAction('leave')}
-        />
-        {joinRequestError && <p role="alert">{joinRequestError}</p>}
-      </div>
 
       {!loading && !error && (
         <div className="group-layout">
@@ -361,18 +366,18 @@ export default function Ryhmäsivu() {
           </aside>
 
           <section className="group-panel group-layout__chat">
-  {currentMembership ? (
-    <GroupChat
-      groupId={id}
-      currentUserId={user?.id}
-    />
-  ) : (
-    <>
-      <h2>Ryhmächat</h2>
-      <p>Liity ryhmään nähdäksesi keskustelun.</p>
-    </>
-  )}
-</section>
+            {currentMembership ? (
+              <GroupChat
+                groupId={id}
+                currentUserId={user?.id}
+              />
+            ) : (
+              <>
+                <h2>Ryhmächat</h2>
+                <p>Liity ryhmään nähdäksesi keskustelun.</p>
+              </>
+            )}
+          </section>
 
           <aside className="group-panel group-layout__reviews" aria-labelledby="group-reviews-title">
             <h2 id="group-reviews-title">Elokuva-arvostelut ja muu sisältö</h2>

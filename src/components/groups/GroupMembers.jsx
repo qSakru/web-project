@@ -30,12 +30,12 @@ export default function GroupMembers({
       {members.length === 0 ? (
         <p>Ryhmällä ei ole vielä jäseniä.</p>
       ) : (
-        <ul>
+        <ul className="group-members__list">
           {members.map((member) => (
-            <li key={member.id}>
+            <li key={member.id} className="group-members__item">
               {canManageMembers &&
-              member.role === 'member' &&
-              String(member.id) !== String(currentUserId) ? (
+                member.role === 'member' &&
+                String(member.id) !== String(currentUserId) ? (
                 <>
                   <button
                     className="group-members__name"
@@ -46,17 +46,13 @@ export default function GroupMembers({
                     )}
                     disabled={actionLoading}
                   >
-                    {member.username} ({member.role})
+                    {member.username}
+                    <span className={`group-members__role group-members__role--${member.role}`}>
+                      {member.role}
+                    </span>
                   </button>
                   {openMemberId === member.id && (
-                    <div className="group-members__actions" role="group" aria-label={`${member.username} toiminnot`}>
-                      <button
-                        type="button"
-                        onClick={() => handleMemberAction('remove', member.id)}
-                        disabled={actionLoading}
-                      >
-                        Poista ryhmästä
-                      </button>
+                    <div className="group-members__actions" role="group">
                       <button
                         type="button"
                         onClick={() => handleMemberAction('promote', member.id)}
@@ -64,27 +60,42 @@ export default function GroupMembers({
                       >
                         Anna ylläpito-oikeudet
                       </button>
+                      <button
+                        type="button"
+                        className="group-members__remove"
+                        onClick={() => handleMemberAction('remove', member.id)}
+                        disabled={actionLoading}
+                      >
+                        Poista ryhmästä
+                      </button>
                     </div>
                   )}
                 </>
               ) : (
-                `${member.username} (${member.role})`
+                <span className="group-members__name-static">
+                  {member.username}
+                  <span className={`group-members__role group-members__role--${member.role}`}>
+                    {member.role}
+                  </span>
+                </span>
               )}
             </li>
           ))}
         </ul>
       )}
+
       {canManageMembers && (
-        <section aria-labelledby="group-join-requests-title">
-          <h4 id="group-join-requests-title">Liittymispyynnöt</h4>
+        <div className="join-requests">
+          <h3>Liittymispyynnöt</h3>
           {joinRequests.length === 0 ? (
             <p>Ei odottavia liittymispyyntöjä.</p>
           ) : (
-            <ul>
-              {joinRequests.map((request) => (
-                <li key={request.id}>
-                  {request.username}
+            joinRequests.map((request) => (
+              <div key={request.id} className="join-request">
+                <span className="join-request__name">{request.username}</span>
+                <div className="join-request__actions">
                   <button
+                    className="join-request__btn join-request__btn--accept"
                     type="button"
                     onClick={() => onReviewJoinRequest(request.id, 'approve')}
                     disabled={actionLoading}
@@ -92,17 +103,18 @@ export default function GroupMembers({
                     Hyväksy
                   </button>
                   <button
+                    className="join-request__btn join-request__btn--reject"
                     type="button"
                     onClick={() => onReviewJoinRequest(request.id, 'reject')}
                     disabled={actionLoading}
                   >
                     Hylkää
                   </button>
-                </li>
-              ))}
-            </ul>
+                </div>
+              </div>
+            ))
           )}
-        </section>
+        </div>
       )}
     </div>
   )
