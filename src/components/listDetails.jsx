@@ -27,6 +27,14 @@ function ListDetails({listId}) {
     return (
         <div>
             <h1>Listan Elokuvat</h1>
+            <button 
+            onClick={() => {
+                const shareUrl = `${window.location.origin}/listan-linkki/${listId}`
+                navigator.clipboard.writeText(shareUrl)
+                alert("Linkki kopioitu leikepöydälle")
+            }}>
+                Jaa listan linkki
+            </button>
 
             <div className="movie-list">
             {movies.map(movie => (

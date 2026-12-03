@@ -81,7 +81,7 @@ function Listat() {
                     {selectedList ? (
                         <ListDetails listId={selectedList.id} />
                     ) : (
-                        <h2>Valitse Lista</h2>
+                        <h2>Valitse elokuva lista</h2>
                     )}
                 </main>
 
