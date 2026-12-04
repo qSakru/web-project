@@ -10,25 +10,6 @@ const MEMBERS_PER_GROUP = Number(process.env.SEED_MEMBERS_PER_GROUP || 15)
 const USER_PREFIX = 'loadtest_user_'
 const GROUP_PREFIX = '[LOADTEST] '
 
-
-  const values = []
-  const placeholders = rows.map((row, rowIndex) => {
-    const rowPlaceholders = row.map((value, columnIndex) => {
-      values.push(value)
-      return `$${rowIndex * columnsPerRow + columnIndex + 1}`
-    })
-
-    return `(${rowPlaceholders.join(', ')})`
-  })
-
-  const result = await client.query(
-    `${sql} VALUES ${placeholders.join(', ')} RETURNING id, username`,
-    values
-  )
-
-  return result.rows
-
-
 async function seed() {
   
   if (process.env.SEED_CONFIRM !== 'true') {
