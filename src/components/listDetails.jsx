@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react"
-import { getMovies, removeMovie } from "../services/api"
+import { getMovies, removeMovie, getSharedMovies } from "../services/api"
 import MovieCard from "./MovieCard"
 import "../App"
 
-function ListDetails({listId}) {
+function ListDetails({listId, shared = false}) {
     const [movies, setMovies] = useState([])
 
     async function loadMovies() {
         try {
-            const result = await getMovies(listId)
+            const result = shared 
+            ? await getSharedMovies(listId)
+            : await getMovies(listId)
+            
             setMovies(result)
         } catch (error) {
-            console.error("Failed to load movies:")
+            console.error("Failed to load movies:", error)
+            console.log("Backend response", error.response?.data)
         }
     }
 

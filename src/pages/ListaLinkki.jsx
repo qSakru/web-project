@@ -6,7 +6,7 @@ function SharedList() {
 
     return (
         <div>
-            <ListDetails listId={id} />
+            <ListDetails listId={id} shared={true} />
         </div>
     )
 }
