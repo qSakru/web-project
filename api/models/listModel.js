@@ -2,7 +2,7 @@ import {pool} from "./db.js"
 
 async function getListsModel(userId){
     const result = await pool.query(
-        `SELECT * FROM movie_lists 
+        `SELECT * FROM movie_lists
         WHERE user_id = $1 
         ORDER BY id`,
         [userId]
@@ -31,7 +31,7 @@ async function addMovieModel(listId, movies) {
         [listId, movies.id, movies.title, movies.poster_path || null, movies.release_date || null]
 
     )
-    return result.rows
+    return result.rows[0]
 }
 
 async function removeMovieModel(listId, movieId){
@@ -42,7 +42,7 @@ async function removeMovieModel(listId, movieId){
         `,
         [listId, movieId]
     )
-    return result.rows
+    return result.rows[0]
 
 }
 

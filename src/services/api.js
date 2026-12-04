@@ -41,4 +41,11 @@ export async function removeMovie(listId, movieId) {
     return response.data
 }
 
+export async function getSharedMovies(listId){
+  const response = await api.get(
+    `/lists/shared/${listId}/movies`
+  )
+  return response.data
+}
+
 export default api
