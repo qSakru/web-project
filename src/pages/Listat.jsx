@@ -66,9 +66,7 @@ function Listat() {
 
                     {lists.map(list => (
                         <button
-                            className={`list-button ${
-                                selectedList.id === list.id ? "active" : ""
-                            }`}
+                            className="button-sidebar"
                             key={list.id}
                             onClick={() => handleSelectList(list)}
                         >
