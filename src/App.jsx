@@ -9,8 +9,8 @@ import Kirjaudu from './pages/Kirjaudu'
 import Listat from './pages/Listat'
 import Ryhmät from './pages/Ryhmät'
 import Ryhmäsivu from './pages/Ryhmäsivu'
-import ListDetails from "./components/listDetails"
-import { addMovie } from './services/api'
+import ListaLinkki from "./pages/ListaLinkki"
+
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -18,7 +18,6 @@ function App() {
   const [hasSearched, setHasSearched] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
-  const [notification, setNotification] = useState("")
   const navigate = useNavigate()
 
 
@@ -76,9 +75,6 @@ function App() {
     setTotalPages(1)
   }
 
-  async function addMovieToList(movie){
-      await addMovie(1, movie)
-  }
 
   return (
     <>
@@ -134,16 +130,15 @@ function App() {
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={handlePageChange}
-              addMovieToList={addMovieToList}
             />
           } 
         />
         <Route path="/Ryhmät" element={<Ryhmät />} />
         <Route path="/Ryhmät/:id" element={<Ryhmäsivu />} />
         <Route path="/Listat" element={<Listat />} />
-        <Route path="/Listat/:id" element={<ListDetails />}/>
         <Route path="/Kirjaudu" element={<Kirjaudu />} />
         <Route path="/elokuva/:id" element={<Elokuvasivu />} />
+        <Route path="/Listan-linkki/:id" element={<ListaLinkki />}/>
       </Routes>
     </>
   )

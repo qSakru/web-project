@@ -1,25 +1,21 @@
-
 import "../App.css"
 import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
 import { getLists, createList } from "../services/api.js"
+import ListDetails from "../components/listDetails.jsx"
 
 function Listat() {
     const [lists, setLists] = useState([])
     const [name, setListName] = useState("")
     const [error, setError] = useState("")
-    const navigate = useNavigate()
+    const [selectedList, setSelectedList] = useState(null)
 
     useEffect(() => {
         async function fetchLists() {
             try {
                 const data = await getLists()
-
                 setLists(data)
-
             } catch (error) {
-                console.error("Fetch lists error:", error)
-                setError(error.message)
+                console.error("Fetch lists error", error)
             }
         }
 
@@ -29,24 +25,26 @@ function Listat() {
     async function handleCreateList(e) {
         e.preventDefault()
 
-        if (name.trim() == "") return
+        if (name.trim() === "") return
 
         try {
             const newList = await createList(name)
 
-            setLists(lists => [...lists, newList])
+            setLists([...lists, newList])
             setListName("")
             setError("")
-
         } catch (error) {
             console.error("Create list error", error)
-            setError(error.message)
         }
     }
 
+    function handleSelectList(list) {
+        setSelectedList(list)
+    }
+
     return (
-        <div className="lists-page">
-            <h1>Omat Listat</h1>
+        <div>
+            <h1>Luo Lista</h1>
 
             <form onSubmit={handleCreateList}>
                 <input
@@ -61,20 +59,30 @@ function Listat() {
                 </button>
             </form>
 
+            <div className="lists-layout">
 
-            <div className="lists-container">
-                {lists.map(list => (
-                 
-                        <button 
-                        key={list.id}
-                        onClick={() => navigate(`/listat/${list.id}`)}
+                <aside className="lists-sidebar">
+                    <h2>Sinun Elokuva Listat</h2>
+
+                    {lists.map(list => (
+                        <button
+                            className="button-sidebar"
+                            key={list.id}
+                            onClick={() => handleSelectList(list)}
                         >
-                         
-                            <h2>{list.name}</h2>
-                            <p>Listan ID: {list.id}</p>
+                            {list.name}
                         </button>
-                    
-                ))}
+                    ))}
+                </aside>
+
+                <main className="lists-content">
+                    {selectedList ? (
+                        <ListDetails listId={selectedList.id} />
+                    ) : (
+                        <h2>Valitse elokuva lista</h2>
+                    )}
+                </main>
+
             </div>
         </div>
     )

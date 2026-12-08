@@ -3,6 +3,7 @@ import {getListsModel, createListModel, addMovieModel, removeMovieModel, getMovi
 
 async function getLists(req, res) {
     try{
+
         const userId = req.user.id
         const lists = await getListsModel(userId)
 
@@ -87,7 +88,6 @@ async function getMovies(req, res){
         const listId = req.params.listId
         const movies = await getMoviesModel(listId)
 
-        res.json(movies)
         res.status(200).json(movies)
 
     } catch (error) {
@@ -99,10 +99,25 @@ async function getMovies(req, res){
     }
 }
 
+async function getSharedMovies(req, res){
+    try {
+        const listId = req.params.listId
+
+        const movies = await getMoviesModel(listId)
+
+        res.status(200).json(movies)
+    } catch (error){
+        console.error("getSharedMovies error", error)
+        res.status(500).json({
+            error: "Jaettujen elokuvien saaminen epäonnistui"})
+    }
+}
+
 export {
     getLists,
     createList,
     addMovie,
     removeMovie,
-    getMovies
+    getMovies,
+    getSharedMovies
 }

@@ -47,7 +47,12 @@ export default function GroupMembershipActions({
         )
       )}
       {!authLoading && !authError && user && membership?.role === 'member' && (
-        <button type="button" onClick={onLeave} disabled={disabled}>
+        <button
+          type="button"
+          onClick={onLeave}
+          disabled={disabled}
+          className="group-page__leave"
+        >
           {actionLoading ? 'Poistutaan...' : 'Poistu ryhmästä'}
         </button>
       )}
@@ -55,12 +60,22 @@ export default function GroupMembershipActions({
         <p>Et voi poistua, ennen kuin ryhmään jää toinen ylläpitäjä.</p>
       )}
       {!authLoading && !authError && user && membership?.role === 'admin' && memberCount > 1 && hasOtherAdmin && (
-        <button type="button" onClick={onLeave} disabled={disabled}>
+        <button
+          type="button"
+          onClick={onLeave}
+          disabled={disabled}
+          className="group-page__leave"
+        >
           {actionLoading ? 'Poistutaan...' : 'Poistu ryhmästä'}
         </button>
       )}
       {!authLoading && !authError && user && membership?.role === 'admin' && memberCount === 1 && (
-        <button type="button" onClick={onLeave} disabled={disabled}>
+        <button
+          type="button"
+          onClick={onLeave}
+          disabled={disabled}
+          className="group-page__leave"
+        >
           {actionLoading ? 'Poistetaan ryhmää...' : 'Poistu ja poista ryhmä'}
         </button>
       )}
