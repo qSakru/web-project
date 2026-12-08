@@ -98,10 +98,64 @@ const createGroupMessage = async (groupId, userId, message) => {
     client.release()
   }
 }
+const deleteGroupMessage = async (groupId, messageId, userId) => {
+  const client = await pool.connect()
 
+  try {
+    await client.query('BEGIN')
+
+    const membershipResult = await client.query(
+      `SELECT role
+       FROM group_members
+       WHERE group_id = $1 AND user_id = $2`,
+      [groupId, userId]
+    )
+
+    if (membershipResult.rows.length === 0) {
+      await client.query('COMMIT')
+      return { status: 'not_member' }
+    }
+
+    const messageResult = await client.query(
+      `SELECT id, user_id
+       FROM group_messages
+       WHERE id = $1 AND group_id = $2
+       FOR UPDATE`,
+      [messageId, groupId]
+    )
+
+    if (messageResult.rows.length === 0) {
+      await client.query('COMMIT')
+      return { status: 'not_found' }
+    }
+
+    const isAuthor = String(messageResult.rows[0].user_id) === String(userId)
+    const isAdmin = membershipResult.rows[0].role === 'admin'
+
+    if (!isAuthor && !isAdmin) {
+      await client.query('COMMIT')
+      return { status: 'forbidden' }
+    }
+
+    await client.query(
+      `DELETE FROM group_messages
+       WHERE id = $1 AND group_id = $2`,
+      [messageId, groupId]
+    )
+
+    await client.query('COMMIT')
+    return { status: 'ok' }
+  } catch (error) {
+    await client.query('ROLLBACK')
+    throw error
+  } finally {
+    client.release()
+  }
+}
 
 export {
   getGroupMessages,
-  createGroupMessage
+  createGroupMessage,
+  deleteGroupMessage
 }
 

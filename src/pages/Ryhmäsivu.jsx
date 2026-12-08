@@ -366,18 +366,19 @@ export default function Ryhmäsivu() {
           </aside>
 
           <section className="group-panel group-layout__chat">
-            {currentMembership ? (
-              <GroupChat
-                groupId={id}
-                currentUserId={user?.id}
-              />
-            ) : (
-              <>
-                <h2>Ryhmächat</h2>
-                <p>Liity ryhmään nähdäksesi keskustelun.</p>
-              </>
-            )}
-          </section>
+  {currentMembership ? (
+    <GroupChat
+      groupId={id}
+      currentUserId={user?.id}
+      currentUserRole={currentMembership?.role}
+    />
+  ) : (
+    <>
+      <h2>Ryhmächat</h2>
+      <p>Liity ryhmään nähdäksesi keskustelun.</p>
+    </>
+  )}
+</section>
 
           <aside className="group-panel group-layout__reviews" aria-labelledby="group-reviews-title">
             <h2 id="group-reviews-title">Elokuva-arvostelut ja muu sisältö</h2>
