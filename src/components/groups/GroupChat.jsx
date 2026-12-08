@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import api from '../../services/api'
 import './GroupChat.css'
 
-export default function GroupChat({ groupId, currentUserId }) {
+export default function GroupChat({ groupId, currentUserId, currentUserRole }) {
   const [messages, setMessages] = useState([])
   const [newMessage, setNewMessage] = useState('')
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
+  const [deletingMessageId, setDeletingMessageId] = useState(null)
   const [error, setError] = useState(null)
 
   // Haetaan viestit ja päivitetään keskustelua automaattisesti.
@@ -88,6 +89,27 @@ export default function GroupChat({ groupId, currentUserId }) {
     }
   }
 
+  const handleDeleteMessage = async (messageId) => {
+    if (deletingMessageId !== null) return
+
+    setDeletingMessageId(messageId)
+    setError(null)
+
+    try {
+      await api.delete(`/groups/${groupId}/messages/${messageId}`)
+      setMessages((currentMessages) =>
+        currentMessages.filter((item) => item.id !== messageId)
+      )
+    } catch (err) {
+      setError(
+        err.response?.data?.error ||
+        'Viestin poistaminen epäonnistui.'
+      )
+    } finally {
+      setDeletingMessageId(null)
+    }
+  }
+
   return (
     <div className="group-chat">
       <h2>Ryhmächat</h2>
@@ -101,6 +123,8 @@ export default function GroupChat({ groupId, currentUserId }) {
           messages.map((message) => {
             const isOwnMessage =
               String(message.user_id) === String(currentUserId)
+            const canDelete = isOwnMessage || currentUserRole === 'admin'
+            const isDeleting = deletingMessageId === message.id
 
             return (
               <div
@@ -118,6 +142,19 @@ export default function GroupChat({ groupId, currentUserId }) {
                 </div>
 
                 <p>{message.message}</p>
+
+                {canDelete && (
+                  <div className="group-chat__message-actions">
+                    <button
+                      type="button"
+                      className="group-chat__delete-button"
+                      onClick={() => handleDeleteMessage(message.id)}
+                      disabled={deletingMessageId !== null}
+                    >
+                      {isDeleting ? 'Poistetaan...' : 'Poista'}
+                    </button>
+                  </div>
+                )}
               </div>
             )
           })

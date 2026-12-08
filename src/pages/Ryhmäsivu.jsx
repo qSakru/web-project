@@ -365,6 +365,7 @@ export default function Ryhmäsivu() {
     <GroupChat
       groupId={id}
       currentUserId={user?.id}
+      currentUserRole={currentMembership?.role}
     />
   ) : (
     <>

@@ -51,6 +51,31 @@
   white-space: pre-wrap;
 }
 
+.group-chat__message-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.45rem;
+}
+
+.group-chat__delete-button {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  color: #ffd4d4;
+  background: rgba(180, 45, 45, 0.28);
+  border: 1px solid rgba(255, 119, 119, 0.4);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.group-chat__delete-button:hover:not(:disabled) {
+  background: rgba(180, 45, 45, 0.48);
+}
+
+.group-chat__delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .group-chat__form {
   display: flex;
   flex-direction: column;
