@@ -2,6 +2,18 @@ import { useEffect, useState, useRef } from 'react'
 import api from '../../services/api'
 import './GroupChat.css'
 
+// poimii vain lainausmerkeissä olevan tekstin
+const extractPossibleTitles = (text) => {
+  if (!text) return []
+
+  const titles = []
+  // "elokuvan nimi"
+  const quoteMatches = [...text.matchAll(/"([^"]{3,80})"/g)]
+  quoteMatches.forEach((m) => titles.push(m[1].trim()))
+
+  return [...new Set(titles)]
+}
+
 const findMovieByTitle = async (title) => {
   if (!title || title.trim().length < 3) return null
   try {
@@ -10,6 +22,17 @@ const findMovieByTitle = async (title) => {
   } catch {
     return null
   }
+}
+
+const findMovieFromMessage = async (message) => {
+  const candidates = extractPossibleTitles(message)
+
+  for (const title of candidates) {
+    const movie = await findMovieByTitle(title)
+    if (movie) return movie
+  }
+
+  return null
 }
 
 export default function GroupChat({ groupId, currentUserId, currentUserRole, onMovieMention }) {
@@ -39,12 +62,12 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
           if (!hasScanned.current && response.data.length > 0) {
             hasScanned.current = true
 
-            const recent = response.data.slice(-5).reverse()
+            const recent = response.data.slice(-10).reverse()
             const seen = new Set()
 
             for (const msg of recent) {
               if (!msg?.message) continue
-              const movie = await findMovieByTitle(msg.message)
+              const movie = await findMovieFromMessage(msg.message)
               if (movie && !seen.has(movie.id) && onMovieMention) {
                 seen.add(movie.id)
                 onMovieMention(movie)
@@ -108,8 +131,8 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
 
       setNewMessage('')
 
-      // Hae elokuva heti lähetyksen jälkeen
-      const movie = await findMovieByTitle(message)
+      // Hae elokuva heti lähetyksen jälkeen vain lainausmerkeissä
+      const movie = await findMovieFromMessage(message)
       if (movie && onMovieMention) {
         onMovieMention(movie)
       }
@@ -207,7 +230,7 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
         <textarea
           value={newMessage}
           onChange={(event) => setNewMessage(event.target.value)}
-          placeholder="Kirjoita viesti..."
+          placeholder='Kirjoita viesti... Voit mainita elokuvan kirjoittamalla sen nimen lainausmerkkeihin, esim. "Elokuvan nimi"'
           maxLength={2000}
           rows={2}
           disabled={sending}
