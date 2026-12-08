@@ -163,8 +163,7 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
             return (
               <div
                 key={message.id}
-                className={`group-chat__message ${
-                  isOwnMessage ? 'group-chat__message--own' : ''
+                className={`group-chat__message ${isOwnMessage ? 'group-chat__message--own' : ''
                   }`}
               >
                 <div className="group-chat__message-header">
