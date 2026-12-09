@@ -12,7 +12,7 @@ getGroupJoinRequestController,
 getGroupJoinRequestsController,
 reviewGroupJoinRequestController, } from '../controllers/GroupController.js'
 import { authenticate } from '../middleware/auth.js'
-import { getGroupMessagesController, createGroupMessageController } from '../controllers/GroupMessagesController.js'
+import { getGroupMessagesController, createGroupMessageController, deleteGroupMessageController } from '../controllers/GroupMessagesController.js'
 
 
 const router = Router()
@@ -23,6 +23,7 @@ router.get('/:id/members', getGroupMembersController)
 
 router.get('/:id/messages', authenticate, getGroupMessagesController)
 router.post('/:id/messages', authenticate, createGroupMessageController)
+router.delete('/:id/messages/:messageId', authenticate, deleteGroupMessageController)
 
 
 router.post('/', authenticate, postGroup)

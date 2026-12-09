@@ -67,7 +67,6 @@ function Listat() {
                     {lists.map(list => (
                         <button
                             className="button-sidebar"
-                                
                             key={list.id}
                             onClick={() => handleSelectList(list)}
                         >
