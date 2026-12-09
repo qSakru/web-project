@@ -30,7 +30,7 @@ function Listat() {
         try {
             const newList = await createList(name)
 
-            setLists([...lists, newList])
+            setLists(lists => [...lists, newList])
             setListName("")
             setError("")
         } catch (error) {
@@ -66,9 +66,8 @@ function Listat() {
 
                     {lists.map(list => (
                         <button
-                            className={`list-button ${
-                                selectedList.id === list.id ? "active" : ""
-                            }`}
+                            className="button-sidebar"
+                                
                             key={list.id}
                             onClick={() => handleSelectList(list)}
                         >
@@ -82,6 +81,7 @@ function Listat() {
                         <ListDetails listId={selectedList.id} />
                     ) : (
                         <h2>Valitse elokuva lista</h2>
+                        
                     )}
                 </main>
 
