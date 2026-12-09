@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, Link } from 'react-router-dom'
 import api from '../services/api'
 import GroupMembers from '../components/groups/GroupMembers'
 import GroupMembershipActions from '../components/groups/GroupMembershipActions'
@@ -22,6 +22,16 @@ export default function Ryhmäsivu() {
   const [joinRequestStatus, setJoinRequestStatus] = useState(null)
   const [joinRequests, setJoinRequests] = useState([])
   const [joinRequestError, setJoinRequestError] = useState(null)
+  const [mentionedMovies, setMentionedMovies] = useState([])
+
+  const handleMovieMention = (movie) => {
+    if (!movie?.id) return
+
+    setMentionedMovies(prev => {
+      const filtered = prev.filter(m => m.id !== movie.id)
+      return [movie, ...filtered].slice(0, 5)
+    })
+  }
 
   const fetchGroupData = useCallback(async () => {
     const [groupResponse, membersResponse] = await Promise.all([
@@ -370,6 +380,8 @@ export default function Ryhmäsivu() {
               <GroupChat
                 groupId={id}
                 currentUserId={user?.id}
+                currentUserRole={currentMembership?.role}
+                onMovieMention={handleMovieMention}
               />
             ) : (
               <>
@@ -378,6 +390,34 @@ export default function Ryhmäsivu() {
               </>
             )}
           </section>
+
+          <aside className="group-panel group-layout__movie" aria-labelledby="mentioned-movie-title">
+            <h2 id="mentioned-movie-title">Viimeisimmät mainitut elokuvat</h2>
+            {mentionedMovies.length > 0 ? (
+              <div className="mentioned-movies__list">
+                {mentionedMovies.map(movie => (
+                  <Link
+                    key={movie.id}
+                    to={`/elokuva/${movie.id}`}
+                    className="mentioned-movie"
+                  >
+                    {movie.poster_path ? (
+                      <img
+                        src={`https://image.tmdb.org/t/p/w185${movie.poster_path}`}
+                        alt={movie.title}
+                        className="mentioned-movie__poster"
+                      />
+                    ) : (
+                      <div className="mentioned-movie__no-poster">Ei posteria</div>
+                    )}
+                    <span className="mentioned-movie__title">{movie.title}</span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p>Tähän ilmestyy mainitut elokuvat.</p>
+            )}
+          </aside>
 
           <aside className="group-panel group-layout__reviews" aria-labelledby="group-reviews-title">
             <h2 id="group-reviews-title">Elokuva-arvostelut ja muu sisältö</h2>

@@ -30,7 +30,7 @@ function Listat() {
         try {
             const newList = await createList(name)
 
-            setLists(lists => [...lists, newList])
+            setLists([...lists, newList])
             setListName("")
             setError("")
         } catch (error) {
@@ -67,7 +67,6 @@ function Listat() {
                     {lists.map(list => (
                         <button
                             className="button-sidebar"
-                                
                             key={list.id}
                             onClick={() => handleSelectList(list)}
                         >

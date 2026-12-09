@@ -1,6 +1,7 @@
 import {
   getGroupMessages,
-  createGroupMessage
+  createGroupMessage,
+  deleteGroupMessage
 } from '../models/GroupMessage.js'
 
 // Hakee ryhmän viestit
@@ -91,9 +92,57 @@ const createGroupMessageController = async (req, res, next) => {
     next(error)
   }
 }
+const deleteGroupMessageController = async (req, res, next) => {
+  const groupId = Number(req.params.id)
+  const messageId = Number(req.params.messageId)
 
+  if (!Number.isInteger(groupId) || groupId < 1) {
+    return res.status(400).json({
+      error: 'Virheellinen ryhmän ID'
+    })
+  }
+
+  if (!Number.isInteger(messageId) || messageId < 1) {
+    return res.status(400).json({
+      error: 'Virheellinen viestin ID'
+    })
+  }
+
+  try {
+    const result = await deleteGroupMessage(
+      groupId,
+      messageId,
+      req.user.id
+    )
+
+    if (result.status === 'not_member') {
+      return res.status(403).json({
+        error: 'Vain ryhmän jäsenet voivat poistaa viestejä'
+      })
+    }
+
+    if (result.status === 'not_found') {
+      return res.status(404).json({
+        error: 'Viestiä ei löytynyt'
+      })
+    }
+
+    if (result.status === 'forbidden') {
+      return res.status(403).json({
+        error: 'Vain viestin lähettäjä tai ryhmän ylläpitäjä voi poistaa viestin'
+      })
+    }
+
+    return res.status(200).json({
+      message: 'Viesti poistettu onnistuneesti'
+    })
+  } catch (error) {
+    next(error)
+  }
+}
 
 export {
   getGroupMessagesController,
-  createGroupMessageController
+  createGroupMessageController,
+  deleteGroupMessageController
 }
