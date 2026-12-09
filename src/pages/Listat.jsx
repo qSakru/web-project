@@ -1,6 +1,6 @@
 import "../App.css"
 import { useEffect, useState } from "react"
-import { getLists, createList } from "../services/api.js"
+import { getLists, createList, removeList } from "../services/api.js"
 import ListDetails from "../components/listDetails.jsx"
 
 function Listat() {
@@ -34,12 +34,21 @@ function Listat() {
             setListName("")
             setError("")
         } catch (error) {
-            console.error("Create list error", error)
+            console.error("CreateList error", error)
         }
     }
 
     function handleSelectList(list) {
         setSelectedList(list)
+    }
+
+    async function handleRemoveList(listId){
+        try {
+            await removeList(listId)
+            setLists(prev => prev.filter(list => list.id !== listId))
+        } catch(error) {
+            console.error("RemoveList error", error)
+        }
     }
 
     return (
@@ -65,13 +74,21 @@ function Listat() {
                     <h2>Sinun Elokuva Listat</h2>
 
                     {lists.map(list => (
-                        <button
-                            className="button-sidebar"
-                            key={list.id}
-                            onClick={() => handleSelectList(list)}
-                        >
-                            {list.name}
-                        </button>
+                        <div key={list.id}>
+                            <button
+                                className="button-sidebar"
+                                onClick={() => handleSelectList(list)}
+                            >
+                                {list.name}
+                            </button>
+
+                            <button
+                                className="button-sidebar-delete"
+                                onClick={()=> handleRemoveList(list.id)}
+                            >
+                                Poista
+                            </button>
+                        </div>
                     ))}
                 </aside>
 
