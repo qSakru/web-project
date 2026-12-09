@@ -30,7 +30,7 @@ function Listat() {
         try {
             const newList = await createList(name)
 
-            setLists([...lists, newList])
+            setLists(lists => [...lists, newList])
             setListName("")
             setError("")
         } catch (error) {
@@ -80,6 +80,7 @@ function Listat() {
                         <ListDetails listId={selectedList.id} />
                     ) : (
                         <h2>Valitse elokuva lista</h2>
+                        
                     )}
                 </main>
 
