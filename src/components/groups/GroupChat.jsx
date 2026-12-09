@@ -43,6 +43,15 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
   const [deletingMessageId, setDeletingMessageId] = useState(null)
   const [error, setError] = useState(null)
   const hasScanned = useRef(false)
+  const messagesContainerRef = useRef(null)
+  const lastMessageIdRef = useRef(null)
+  const isNearBottomRef = useRef(true)
+
+  // Nollataan vieritystila ryhmän vaihtuessa.
+  useEffect(() => {
+    lastMessageIdRef.current = null
+    isNearBottomRef.current = true
+  }, [groupId])
 
   // Haetaan viestit ja päivitetään keskustelua automaattisesti.
   useEffect(() => {
@@ -100,6 +109,52 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
       clearInterval(interval)
     }
   }, [groupId, onMovieMention])
+
+  // Kelataan chat alas ensilatauksella ja uusille viesteille, jos käyttäjä on alareunassa tai lähetti viestin itse.
+  useEffect(() => {
+    const container = messagesContainerRef.current
+    if (!container) return
+
+    if (messages.length === 0) {
+      lastMessageIdRef.current = null
+      return
+    }
+
+    const latestMessage = messages[messages.length - 1]
+    const previousLastId = lastMessageIdRef.current
+    const isInitialLoad = previousLastId === null
+    const hasNewMessage =
+      !isInitialLoad && Number(latestMessage.id) > Number(previousLastId)
+    const isOwnLatestMessage =
+      String(latestMessage.user_id) === String(currentUserId)
+
+    if (isInitialLoad || (hasNewMessage && (isNearBottomRef.current || isOwnLatestMessage))) {
+      container.scrollTop = container.scrollHeight
+      isNearBottomRef.current = true
+    }
+
+    lastMessageIdRef.current = latestMessage.id
+  }, [messages, currentUserId])
+
+  // Seurataan, onko käyttäjä lähellä viestilistan alareunaa.
+  const handleMessagesScroll = () => {
+    const container = messagesContainerRef.current
+    if (!container) return
+
+    const distanceFromBottom =
+      container.scrollHeight - container.scrollTop - container.clientHeight
+    isNearBottomRef.current = distanceFromBottom <= 80
+  }
+
+  // Enter lähettää viestin, Shift+Enter tekee rivinvaihdon.
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault()
+      if (newMessage.trim() && !sending) {
+        event.currentTarget.form?.requestSubmit()
+      }
+    }
+  }
 
   // Lähetetään uusi viesti.
   const handleSendMessage = async (event) => {
@@ -171,7 +226,11 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
     <div className="group-chat">
       <h2>Ryhmächat</h2>
 
-      <div className="group-chat__messages">
+      <div
+        className="group-chat__messages"
+        ref={messagesContainerRef}
+        onScroll={handleMessagesScroll}
+      >
         {loading ? (
           <p>Ladataan viestejä...</p>
         ) : messages.length === 0 ? (
@@ -230,6 +289,7 @@ export default function GroupChat({ groupId, currentUserId, currentUserRole, onM
         <textarea
           value={newMessage}
           onChange={(event) => setNewMessage(event.target.value)}
+          onKeyDown={handleKeyDown}
           placeholder='Kirjoita viesti... Voit mainita elokuvan kirjoittamalla sen nimen lainausmerkkeihin, esim. "Elokuvan nimi"'
           maxLength={2000}
           rows={2}
