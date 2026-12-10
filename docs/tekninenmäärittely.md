@@ -36,7 +36,9 @@ Verkkosovellus, jossa käyttäjät voivat muodostaa ryhmiä, jakaa ja arvostella
 - **TMDB API:** Elokuvien perustiedot ja haku
 - **Finnkino API** (ehkä): Teatteritarjonta
 
-**KESKENERÄINEN FLOWCHART**
+<img width="1735" height="914" alt="image" src="https://github.com/user-attachments/assets/3f41c2b0-5dba-4713-8641-4fbc55b81519" />
+
+**FLOWCHART**
 
 ```mermaid
 flowchart TB
