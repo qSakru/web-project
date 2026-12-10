@@ -42,39 +42,35 @@ function Listat() {
         setSelectedList(list)
     }
 
-    async function handleRemoveList(listId){
+    async function handleRemoveList(listId) {
         try {
             await removeList(listId)
             setLists(prev => prev.filter(list => list.id !== listId))
-        } catch(error) {
+        } catch (error) {
             console.error("RemoveList error", error)
         }
     }
 
     return (
-        <div>
-            <h1>Luo Lista</h1>
+        <div className="lists-page">
+            <h1>Luo lista</h1>
 
-            <form onSubmit={handleCreateList}>
+            <form className="lists-create-form" onSubmit={handleCreateList}>
                 <input
                     type="text"
                     value={name}
                     onChange={e => setListName(e.target.value)}
                     placeholder="Listan nimi"
                 />
-
-                <button type="submit">
-                    Luo Lista
-                </button>
+                <button type="submit">Luo lista</button>
             </form>
 
             <div className="lists-layout">
-
                 <aside className="lists-sidebar">
-                    <h2>Sinun Elokuva Listat</h2>
+                    <h2>Sinun elokuvalistat</h2>
 
                     {lists.map(list => (
-                        <div key={list.id}>
+                        <div key={list.id} className="lists-sidebar-item">
                             <button
                                 className="button-sidebar"
                                 onClick={() => handleSelectList(list)}
@@ -84,7 +80,7 @@ function Listat() {
 
                             <button
                                 className="button-sidebar-delete"
-                                onClick={()=> handleRemoveList(list.id)}
+                                onClick={() => handleRemoveList(list.id)}
                             >
                                 Poista
                             </button>
@@ -96,11 +92,14 @@ function Listat() {
                     {selectedList ? (
                         <ListDetails listId={selectedList.id} />
                     ) : (
-                        <h2>Valitse elokuva lista</h2>
-                        
+                        <div className="lists-empty-state">
+                            <p className="lists-empty-state__title">Valitse elokuvalista</p>
+                            <p className="lists-empty-state__text">
+                                Valitse lista vasemmalta nähdäksesi sen elokuvat, tai luo uusi lista ylhäältä.
+                            </p>
+                        </div>
                     )}
                 </main>
-
             </div>
         </div>
     )

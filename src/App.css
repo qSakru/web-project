@@ -26,6 +26,7 @@ body {
   will-change: filter;
   transition: filter 300ms;
 }
+
 .logo:hover {
   filter: drop-shadow(0 0 2em #26A3D6aa);
 }
@@ -259,7 +260,7 @@ body {
     padding: 0.5rem 0 1.2rem;
     gap: 0.8rem;
     border-bottom: 1px solid #20334d;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
     align-items: stretch;
     z-index: 999;
     overflow-x: hidden;
@@ -360,6 +361,7 @@ body {
 .movie-card:hover .movie-overlay {
   opacity: 1;
 }
+
 
 .movie-title {
   display: block;
@@ -533,7 +535,47 @@ body {
   width: 320px;
   border-radius: 12px;
   flex-shrink: 0;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.add-to-list {
+  margin-top: 1.25rem;
+}
+
+.add-to-list h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  color: #e8f0f7;
+  font-weight: 600;
+}
+
+.list-button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.list-button-elokuvasivu {
+  background: #142030;
+  border: 1px solid #20334d;
+  color: #a0b1c5;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.95rem;
+  transition: all 0.15s;
+}
+
+.list-button-elokuvasivu:hover {
+  border-color: #26A3D6;
+  color: #26A3D6;
+}
+
+.add-to-list__empty {
+  color: #8097b2;
+  font-size: 0.9rem;
+  margin: 0;
 }
 
 .movie-detail-info {
@@ -1011,6 +1053,7 @@ body {
     gap: 0.3rem;
   }
 }
+
 /* ryhmät-sivu */
 .page {
   max-width: 900px;
@@ -1063,6 +1106,7 @@ body {
   width: 100%;
   max-width: 280px;
 }
+
 .groups-list li a {
   display: block;
   padding: 0.5rem 1rem;
@@ -1185,54 +1229,374 @@ body {
 }
 
 .lists-layout {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    width: 100%;
-    min-height: 100vh;
-    gap: 30px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  gap: 30px;
 }
 
+/* listatsivu*/
+.lists-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  text-align: left;
+  color: #a0b1c5;
+}
+
+.lists-page h1 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  color: #e8f0f7;
+  font-weight: 600;
+}
+
+/* listan luominen lomake */
+.lists-create-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+}
+
+.lists-create-form input {
+  flex: 0 1 270px;
+  max-width: 270px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #20334d;
+  border-radius: 6px;
+  outline: none;
+  background: #142030;
+  color: #a0b1c5;
+  font-family: inherit;
+}
+
+.lists-create-form input::placeholder {
+  color: #8097b2;
+}
+
+.lists-create-form input:focus {
+  border-color: #26A3D6;
+}
+
+.lists-create-form button {
+  padding: 0.55rem 1rem;
+  background: #26A3D6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.lists-create-form button:hover {
+  background: #1e8bb8;
+}
+
+/* sivupalkki + sen kohteet */
+.lists-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 50vh;
+  gap: 1rem;
+}
+
+.lists-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 270px;
+  min-height: 300px;
+  padding: 1rem;
+  background: #101925;
+  border: 1px solid #20334d;
+  border-radius: 8px;
+}
+
+.lists-content {
+  flex: 1;
+  min-height: 280px;
+  border: 1px solid #20334d;
+  border-radius: 10px;
+  background: #101925;
+  padding: 1.5rem;
+}
+
+.lists-empty-state {
+  height: 100%;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.lists-empty-state__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e8f0f7;
+}
+
+.lists-empty-state__text {
+  margin: 0;
+  max-width: 320px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #8097b2;
+}
+
+.lists-sidebar h2 {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  color: #e8f0f7;
+  font-weight: 600;
+}
+
+.lists-content h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  color: #e8f0f7;
+  font-weight: 600;
+}
+
+/* napit */
 .list-button {
-    display: block;
-    width: 220px;
-    padding: 15px 20px;
-    margin-bottom: 8px;
-    background:#1a2a3d;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    text-align: center;
-    transition: 0.2s;
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background: #142030;
+  color: #a0b1c5;
+  border: 1px solid #20334d;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  font-size: 0.95rem;
+}
+
+.list-button:hover {
+  background: #1a2a3d;
+  border-color: #26A3D6;
+  color: #e8f0f7;
+}
+
+.list-button-container {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .list-button-elokuvasivu {
   display: flex;
   width: 140px;
-  padding: 15px 20px;
-  margin-bottom: 8px;
-  background:#1a2a3d;
-  color: white;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background: #142030;
+  color: #a0b1c5;
+  border: 1px solid #20334d;
+  border-radius: 6px;
   justify-content: center;
-
+  cursor: pointer;
+  transition: all 0.15s;
 }
 
-.list-button-container{
+.list-button-elokuvasivu:hover {
+  background: #1a2a3d;
+  border-color: #26A3D6;
+  color: #e8f0f7;
+}
+
+/* lista-kohteet sivupalkissa */
+.lists-sidebar-item {
+  margin-top: 0.9rem;
   display: flex;
-  flex-direction: row;
-  gap: 8px;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
-.list-button:hover {
-    background:#20334d;
+.button-sidebar {
+  flex: 1;
+  text-align: left;
+  background: #142030;
+  border: 1px solid #20334d;
+  color: #a0b1c5;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.15s;
 }
 
-.lists-sidebar {
-    display: flex;
-    flex-direction: column;
-    width: 270px;
-    min-height: 100vh;
-    padding: 20px;
-    background:#142030;
+.button-sidebar:hover {
+  border-color: #26A3D6;
+  color: #e8f0f7;
+}
+
+.button-sidebar-delete {
+  background: none;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.button-sidebar-delete:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* kontentti */
+.lists-content {
+  min-height: 300px;
+}
+
+.lists-content h2 {
+  color: #8097b2;
+  font-weight: 500;
+}
+
+/* listdetail -sivuosuus */
+.list-details {
+  text-align: left;
+}
+
+.list-details__header {
+  margin-top: 0rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.list-details__header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #e8f0f7;
+  font-weight: 600;
+}
+
+.list-details__share-btn {
+  background: none;
+  border: 1px solid #26A3D6;
+  color: #26A3D6;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.list-details__share-btn:hover {
+  background: #26A3D6;
+  color: white;
+}
+
+.list-details__empty {
+  color: #8097b2;
+  margin: 1rem 0 0;
+}
+
+.list-details__movies {
+  margin-top: 0.5rem;
+}
+
+.list-details__movies .poster-wrapper {
+  position: relative;
+}
+
+.list-details__movies.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.75rem;
+}
+
+.list-details__movies .movie-card {
+  width: 100%;
+  max-width: 130px;
+}
+
+.list-details__movies .movie-card img,
+.list-details__movies .movie-poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.list-details__movies .movie-title {
+  font-size: 0.8rem;
+}
+
+.list-details__movies .movie-year {
+  font-size: 0.7rem;
+}
+
+.list-details__movies .movie-card__remove-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  padding: 0.35rem 0.7rem;
+  background: rgba(231, 76, 60, 0.92);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.list-details__movies .movie-card:hover .movie-card__remove-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.list-details__movies .movie-card__remove-btn:hover {
+  background: #c0392b;
+}
+
+.list-select {
+  width: 270px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #20334d;
+  background: #142030;
+  color: #a0b1c5;
+  outline: none;
+}
+
+.list-select:focus {
+  border-color: #26A3D6;
+}
+
+.add-to-list__message {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #26A3D6;
 }
