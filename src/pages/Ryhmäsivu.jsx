@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom'
 import api from '../services/api'
 import GroupMembers from '../components/groups/GroupMembers'
 import GroupMembershipActions from '../components/groups/GroupMembershipActions'
+import GroupReviews from '../components/groups/GroupReviews'
 import './Ryhmäsivu.css'
 import GroupChat from '../components/groups/GroupChat'
 
@@ -420,8 +421,7 @@ export default function Ryhmäsivu() {
           </aside>
 
           <aside className="group-panel group-layout__reviews" aria-labelledby="group-reviews-title">
-            <h2 id="group-reviews-title">Elokuva-arvostelut ja muu sisältö</h2>
-            <p>Arvostelujen ja muiden ryhmäsisältöjen toteutus tulee myöhemmin.</p>
+            <GroupReviews groupId={id} members={members} />
           </aside>
         </div>
       )}
