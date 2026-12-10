@@ -1,8 +1,10 @@
 import { Router } from 'express'
 import { getGroup,
      getGroups,
+     getMyGroups,
       postGroup,
        getGroupMembersController,
+       getGroupReviewsController,
     joinGroupController,
 leaveGroupController,
 transferAdminController,
@@ -18,8 +20,10 @@ import { getGroupMessagesController, createGroupMessageController, deleteGroupMe
 const router = Router()
 
 router.get('/', getGroups)
+router.get('/mine', authenticate, getMyGroups)
 router.get('/:id', getGroup)
 router.get('/:id/members', getGroupMembersController)
+router.get('/:id/reviews', getGroupReviewsController)
 
 router.get('/:id/messages', authenticate, getGroupMessagesController)
 router.post('/:id/messages', authenticate, createGroupMessageController)

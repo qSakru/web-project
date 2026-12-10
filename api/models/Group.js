@@ -81,6 +81,31 @@ const getGroupsByUser = async (userId) => {
 
   return result.rows
 }
+
+// Hakee ryhmän jäsenten tekemät elokuva-arvostelut
+const getGroupMemberReviews = async (groupId, limit = 20) => {
+  const result = await pool.query(
+    `SELECT
+       r.id,
+       r.user_id,
+       u.username,
+       r.movie_id,
+       r.rating,
+       r.comment,
+       r.created_at
+     FROM reviews r
+     JOIN group_members gm
+       ON gm.user_id = r.user_id
+     JOIN users u
+       ON u.id = r.user_id
+     WHERE gm.group_id = $1
+     ORDER BY r.created_at DESC, r.id DESC
+     LIMIT $2`,
+    [groupId, limit]
+  )
+
+  return result.rows
+}
 const joinGroup = async (groupId, userId) => {
   const client = await pool.connect()
 
@@ -507,6 +532,7 @@ export {
   getAllGroups,
   getGroupById,
   getGroupMembers,
+  getGroupMemberReviews,
   joinGroup,
   createGroupJoinRequest,
   getGroupJoinRequest,

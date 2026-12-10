@@ -1,7 +1,9 @@
 import { createGroup,
    getAllGroups,
+   getGroupsByUser,
     getGroupById,
      getGroupMembers,
+     getGroupMemberReviews,
     joinGroup,
     leaveGroup,
      promoteMemberToAdmin,
@@ -14,6 +16,16 @@ import { createGroup,
 const getGroups = async (req, res, next) => {
   try {
     const groups = await getAllGroups()
+    res.status(200).json(groups)
+  } catch (error) {
+    next(error)
+  }
+}
+
+// Hakee kirjautuneen käyttäjän omat ryhmät
+const getMyGroups = async (req, res, next) => {
+  try {
+    const groups = await getGroupsByUser(req.user.id)
     res.status(200).json(groups)
   } catch (error) {
     next(error)
@@ -82,6 +94,28 @@ const getGroupMembersController = async (req, res, next) => {
 
     res.status(200).json(members)
 
+  } catch (error) {
+    next(error)
+  }
+}
+
+// Hakee ryhmän jäsenten tekemät elokuva-arvostelut
+const getGroupReviewsController = async (req, res, next) => {
+  const id = Number(req.params.id)
+
+  if (!Number.isInteger(id) || id < 1) {
+    return res.status(400).json({ error: 'Virheellinen ryhmän ID' })
+  }
+
+  try {
+    const group = await getGroupById(id)
+
+    if (!group) {
+      return res.status(404).json({ error: 'Ryhmää ei löytynyt' })
+    }
+
+    const reviews = await getGroupMemberReviews(id)
+    res.status(200).json(reviews)
   } catch (error) {
     next(error)
   }
@@ -382,8 +416,10 @@ const removeGroupMemberController = async (req, res, next) => {
 
 export { getGroup,
    getGroups,
+   getMyGroups,
     postGroup,
      getGroupMembersController,
+     getGroupReviewsController,
       joinGroupController,
        leaveGroupController,
         transferAdminController,

@@ -1056,7 +1056,7 @@ body {
 
 /* ryhmät-sivu */
 .page {
-  max-width: 900px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 2rem 1.5rem 4rem;
 }
@@ -1070,14 +1070,14 @@ body {
 
 .groups-layout {
   display: flex;
-  justify-content: center;
-  gap: 25rem;
+  justify-content: space-between;
+  gap: 2.5rem;
   align-items: flex-start;
 }
 
-/* omat ryhmät vasen*/
+/* ryhmälistat (kaikki ryhmät + omat ryhmät) */
 .groups-list {
-  flex: 0 0 auto;
+  flex: 1 1 240px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1131,6 +1131,16 @@ body {
   color: #8097b2;
   font-size: 0.95rem;
   margin: 0;
+}
+
+.empty-text a {
+  color: #26A3D6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.empty-text a:hover {
+  color: #54b8e1;
 }
 
 .lock-icon {
@@ -1217,14 +1227,17 @@ body {
 }
 
 /* mobiilin ryhmät-sivu */
-@media (max-width: 750px) {
+@media (max-width: 900px) {
   .groups-layout {
     flex-direction: column;
+    align-items: center;
     gap: 2rem;
   }
 
+  .groups-list,
   .groups-create {
     width: 100%;
+    box-sizing: border-box;
   }
 }
 
