@@ -1,8 +1,13 @@
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import { pool } from '../models/db.js'
+import { JWT_SECRET } from '../config/jwt.js'
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-key'
+const getCookieOptions = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax'
+})
 
 export const register = async (req, res, next) => {
   const { username, password } = req.body
@@ -49,13 +54,11 @@ export const login = async (req, res, next) => {
     const token = jwt.sign(
       { id: user.id, username: user.username },
       JWT_SECRET,
-      { expiresIn: '30m' }
+      { expiresIn: '30m', algorithm: 'HS256' }
     )
 
     res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      ...getCookieOptions(),
       maxAge: 30 * 60 * 1000
     })
 
@@ -66,6 +69,6 @@ export const login = async (req, res, next) => {
 }
 
 export const logout = (req, res) => {
-  res.clearCookie('token')
+  res.clearCookie('token', getCookieOptions())
   res.json({ message: 'Kirjauduttu ulos' })
 }
