@@ -16,4 +16,4 @@ Verkkosovellus elokuvanharrastajille. Sovelluksessa ryhmät voivat jakaa, kommen
 - [Sprint 1:n tavoite ja muistiot](docs/sprints/sprint-1.md)
 
 ## Työn seuranta
-- [Elokuvapalvelu – Scrum](https://github.com/qSakru/web-project.git)
+- [Elokuvapalvelu – Scrum](https://github.com/users/qSakru/projects/2/views/2)
