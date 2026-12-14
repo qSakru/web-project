@@ -1,6 +1,6 @@
 import "../App.css"
 import { useEffect, useState } from "react"
-import { getLists, createList } from "../services/api.js"
+import { getLists, createList, removeList } from "../services/api.js"
 import ListDetails from "../components/listDetails.jsx"
 
 function Listat() {
@@ -34,7 +34,7 @@ function Listat() {
             setListName("")
             setError("")
         } catch (error) {
-            console.error("Create list error", error)
+            console.error("CreateList error", error)
         }
     }
 
@@ -42,36 +42,49 @@ function Listat() {
         setSelectedList(list)
     }
 
-    return (
-        <div>
-            <h1>Luo Lista</h1>
+    async function handleRemoveList(listId) {
+        try {
+            await removeList(listId)
+            setLists(prev => prev.filter(list => list.id !== listId))
+        } catch (error) {
+            console.error("RemoveList error", error)
+        }
+    }
 
-            <form onSubmit={handleCreateList}>
+    return (
+        <div className="lists-page">
+            <h1>Luo lista</h1>
+
+            <form className="lists-create-form" onSubmit={handleCreateList}>
                 <input
                     type="text"
                     value={name}
                     onChange={e => setListName(e.target.value)}
                     placeholder="Listan nimi"
                 />
-
-                <button type="submit">
-                    Luo Lista
-                </button>
+                <button type="submit">Luo lista</button>
             </form>
 
             <div className="lists-layout">
-
                 <aside className="lists-sidebar">
-                    <h2>Sinun Elokuva Listat</h2>
+                    <h2>Sinun elokuvalistat</h2>
 
                     {lists.map(list => (
-                        <button
-                            className="button-sidebar"
-                            key={list.id}
-                            onClick={() => handleSelectList(list)}
-                        >
-                            {list.name}
-                        </button>
+                        <div key={list.id} className="lists-sidebar-item">
+                            <button
+                                className="button-sidebar"
+                                onClick={() => handleSelectList(list)}
+                            >
+                                {list.name}
+                            </button>
+
+                            <button
+                                className="button-sidebar-delete"
+                                onClick={() => handleRemoveList(list.id)}
+                            >
+                                Poista
+                            </button>
+                        </div>
                     ))}
                 </aside>
 
@@ -79,10 +92,14 @@ function Listat() {
                     {selectedList ? (
                         <ListDetails listId={selectedList.id} />
                     ) : (
-                        <h2>Valitse elokuva lista</h2>
+                        <div className="lists-empty-state">
+                            <p className="lists-empty-state__title">Valitse elokuvalista</p>
+                            <p className="lists-empty-state__text">
+                                Valitse lista vasemmalta nähdäksesi sen elokuvat, tai luo uusi lista ylhäältä.
+                            </p>
+                        </div>
                     )}
                 </main>
-
             </div>
         </div>
     )

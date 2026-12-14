@@ -1,4 +1,4 @@
-import {getListsModel, createListModel, addMovieModel, removeMovieModel, getMoviesModel} from "../models/listModel.js"
+import {getListsModel, createListModel, addMovieModel, removeMovieModel, getMoviesModel, removeListModel} from "../models/listModel.js"
 
 
 async function getLists(req, res) {
@@ -113,11 +113,34 @@ async function getSharedMovies(req, res){
     }
 }
 
+async function removeList(req, res){
+    try {
+        const listId = req.params.listId
+        const userId = req.user.id
+
+         console.log("Controller listId:", listId)
+        console.log("Controller userId:", userId)
+
+
+        await removeListModel(listId, userId)
+
+        res.status(200).json({
+            message: "List poistettu"
+        })
+    }catch (error){
+        console.error("removeList error", error)
+        res.status(500).json({
+            error: "Listan poistaminen epäonnistui"
+        })
+    }
+}
+
 export {
     getLists,
     createList,
     addMovie,
     removeMovie,
     getMovies,
-    getSharedMovies
+    getSharedMovies,
+    removeList
 }

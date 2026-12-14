@@ -57,11 +57,25 @@ async function getMoviesModel(listId){
     return result.rows
 }
 
+async function removeListModel(listId, userId){
+        console.log("Model listId:", listId)
+    console.log("Model userId:", userId)
+    const result = await pool.query(
+        `DELETE FROM movie_lists
+         WHERE id = $1 AND user_id = $2
+         RETURNING *   
+        `,
+        [listId, userId]
+    )
+    return result.rows[0]
+}
+
 export {
     getListsModel,
     createListModel,
     addMovieModel,
     removeMovieModel,
-    getMoviesModel
+    getMoviesModel,
+    removeListModel
 
 }
